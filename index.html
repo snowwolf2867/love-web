@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.<title>恋爱纪念0">
+  日</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <nav>
+        <button :class="{active: tab === 'home'}" @click="tab = 'home'">首页</button>
+        <button :class="{active: tab === 'photos'}" @click="tab = 'photos'">相册</button>
+        <button :class="{active: tab === 'settings'}" @click="tab = 'settings'">设置</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 首页 -->
+      <section v-if="tab === 'home'">
+        <div class="heart">❤️</div>
+        <h1>{{ name }}</h1>
+        
+        <div class="card" v-for="(item, index) in anniversaries" :key="index">
+          <div class="label">{{ item.title }}</div>
+          <div class="days">{{ item.days }}</div>
+          <div class="unit">天</div>
+        </div>
+        
+        <div class="card" v-if="birthdayText">
+          <div class="label">{{ birthdayText }}</div>
+        </div>
+
+        <div class="card tip" v-if="anniversaries.length === 0 && !birthdayText">
+          <div class="label">去设置页面添加纪念日吧</div>
+        </div>
+      </section>
+
+      <!-- 相册 -->
+      <section v-if="tab === 'photos'">
+        <div class="add-btn" @click="addPhoto">+ 添加照片</div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" @change="onPhotoSelect">
+        
+        <div class="photo-grid" v-if="photos.length > 0">
+          <div class="photo-item" v-for="(photo, index) in photos" :key="index" @click="previewPhoto(photo)">
+            <img :src="photo.url" alt="">
+            <div class="date">{{ photo.date }}</div>
+          </div>
+        </div>
+        
+        <div class="empty" v-if="photos.length === 0">
+          <p>还没有照片</p>
+          <p>记录你们的美好回忆吧</p>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section v-if="tab === 'settings'">
+        <div class="form">
+          <div class="form-item">
+            <label>她的名字</label>
+            <input type="text" v-model="name" placeholder="请输入名字">
+          </div>
+          
+          <div class="form-item">
+            <label>她的生日</label>
+            <input type="date" v-model="birthday">
+          </div>
+          
+          <div class="form-item">
+            <label>添加纪念日</label>
+            <div class="add-form">
+              <input type="text" v-model="newTitle" placeholder="名称（如：在一起）">
+              <input type="date" v-model="newDate">
+              <button class="add-btn-small" @click="addAnniversary">添加</button>
+            </div>
+          </div>
+
+          <div class="anniversary-list" v-if="anniversaries.length > 0">
+            <div class="anniversary-item" v-for="(item, index) in anniversaries" :key="index">
+              <div class="anniversary-info">
+                <span class="title">{{ item.title }}</span>
+                <span class="date">{{ item.date }}</span>
+              </div>
+              <button class="delete-btn" @click="deleteAnniversary(index)">删除</button>
+            </div>
+          </div>
+          
+          <button class="save-btn" @click="save">保存</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

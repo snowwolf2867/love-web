@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 107, 157, 0.95);
+  padding: 15px;
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+nav button.active {
+  color: #fff;
+  font-weight: bold;
+}
+
+main {
+  padding: 30px 20px;
+}
+
+.heart {
+  font-size: 60px;
+  text-align: center;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.label {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.days {
+  font-size: 48px;
+  color: #ff6b9d;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 18px;
+  color: #ff6b9d;
+  margin-top: 5px;
+}
+
+.tip .label {
+  color: #999;
+}
+
+.add-btn {
+  background: #fff;
+  color: #ff6b9d;
+  text-align: center;
+  padding: 15px;
+  border-radius: 50px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.photo-item {
+  width: calc(50% - 8px);
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.photo-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-item .date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 12px;
+  padding: 8px;
+  text-align: center;
+}
+
+.empty {
+  text-align: center;
+  color: #fff;
+  margin-top: 60px;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.form {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.form-item {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-item label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.form-item input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-form input {
+  background: #f5f5f5;
+}
+
+.add-btn-small {
+  background: #ff6b9d;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.anniversary-list {
+  margin-top: 15px;
+}
+
+.anniversary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.anniversary-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.anniversary-info .title {
+  font-size: 16px;
+  color: #333;
+}
+
+.anniversary-info .date {
+  font-size: 12px;
+  color: #999;
+  margin-top: 3px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.save-btn {
+  background: #ff6b9d;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 15px;
+  border-radius: 50px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
